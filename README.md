@@ -1,6 +1,6 @@
-# Items App (Next.js + Supabase)
+# Live Seat Booking (Next.js + Supabase)
 
-Minimal full-stack app using Next.js App Router, TypeScript, Tailwind CSS, and Supabase.
+Minimal BookMyShow-style live seat-booking app built with Next.js App Router, TypeScript, Tailwind CSS, and Supabase.
 
 ## Setup
 
@@ -9,20 +9,17 @@ Minimal full-stack app using Next.js App Router, TypeScript, Tailwind CSS, and S
    npm install
    ```
 
-2. **Create the `items` table in Supabase:**
-   Run the SQL in `supabase/schema.sql` in your Supabase SQL Editor (already applied to the `walnut-interview` project).
+2. **Create and seed the `seats` table + RPCs in Supabase:**
+   Run `supabase/schema.sql` in your Supabase SQL Editor (already applied to `walnut-interview`).
 
 3. **Configure environment variables:**
-   Copy `.env.example` to `.env.local`:
-   ```bash
-   cp .env.example .env.local
-   ```
-   Fill in your Supabase project values from **Project Settings > API**:
-   - `SUPABASE_URL` — your Project URL
-   - `SUPABASE_SERVICE_ROLE_KEY` — your `service_role` key (server-side only; never expose to the client)
+   Copy `.env.example` to `.env.local` and fill in your values:
+   - `SUPABASE_URL` — Supabase Project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` — Supabase `service_role` key (server-side only)
+   - `HOLD_SECONDS` — Hold duration in seconds (default `60`)
 
 4. **Run the development server:**
    ```bash
    npm run dev
    ```
-   Open [http://localhost:3000](http://localhost:3000).
+   Open [http://localhost:3000](http://localhost:3000) in two tabs to test concurrent holds and live polling.
